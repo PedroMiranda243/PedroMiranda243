@@ -1,55 +1,69 @@
-## Hi there 👋
-<h1 align="center">Hi there, I'm <a href="https://github.com/PedroMiranda243" target="_blank">Pedro Miranda Marinho 👋</a></h1>
-
-<p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1000&center=true&width=500&lines=Java+Dev+%7C+Database+%7C+Cybersecurity+%7C+AI+Explorer" alt="Typing SVG" />
-</p>
-
-<p align="center">
-  <a href="https://github.com/PedroMiranda243">
-    <img src="https://img.shields.io/github/followers/PedroMiranda243?label=Follow&style=social" />
-  </a>
-  <a href="mailto:pedromarinho243@hotmail.com">
-    <img src="https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white" />
-  </a>
-  <a href="https://www.linkedin.com/in/pedromiranda243/">
-    <img src="https://img.shields.io/badge/LinkedIn-blue?style=flat&logo=linkedin&logoColor=white" />
-  </a>
-</p>
-
----
-
-### 🧑‍💻 About Me
-
-- 💻 Java Developer passionate about **databases**, **cybersecurity**, and **artificial intelligence**
-- 📚 Always learning, building, and exploring new technologies
-- 🧠 Interested in topics like automation, offensive security, and large language models
-- 🎯 Focused on practical, impactful solutions that mix tech and creativity
-
----
-
-### 🧰 Tech Stack
-
-```bash
-💻 Languages:       Java · Python · JavaScript · HTML · CSS
-📦 Frameworks:      Spring Boot
-🛠️ Tools:           Git · GitHub · VS Code · Vim · Postman · Docker · Anaconda
-🔐 Platforms:       Kali Linux
-📊 GitHub Stats
-<p align="center"> <img src="https://github-readme-stats.vercel.app/api?username=PedroMiranda243&show_icons=true&theme=tokyonight&count_private=true&hide_border=true" width="47%" /> <img src="https://github-readme-streak-stats.herokuapp.com/?user=PedroMiranda243&theme=tokyonight&hide_border=true" width="47%" /> </p> <p align="center"> <img src="https://github-profile-trophy.vercel.app/?username=PedroMiranda243&theme=tokyonight&row=1&no-frame=true" /> </p>
-<p align="center"> <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer"/> </p> ```
-
-<!--
-**PedroMiranda243/PedroMiranda243** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
-
-Here are some ideas to get you started:
-
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
+<!-- 
+  PedroMiranda243 - GitHub Profile README
+  Theme: Tokyo Night
 -->
+
+<div align="center">
+  
+# 👨‍💻 Hello, I'm Pedro Miranda Marinho!
+
+</div>
+
+<p align="center">
+  <em>A passionate Java Developer | Database Specialist | Cybersecurity Enthusiast | AI Explorer</em>
+</p>
+
+<br />
+
+<div align="center">
+
+![PedroMiranda243](https://avatars.githubusercontent.com/PedroMiranda243?size=460&u=e7475e84c1b2a7f7d669c5a46285100599306307&s=460)
+
+</div>
+
+<br />
+
+## 🔧 Tech Stack
+
+### 💻 Languages
+```java Python JavaScript HTML CSS```
+
+### 🛠️ Frameworks
+```Spring Boot```
+
+### 🛡️ Tools & Platforms
+```Kali Linux Git GitHub Visual Studio Code Vim Docker Postman Anaconda```
+
+<br />
+
+## 📬 Let's Connect!
+
+📧 [Email me](mailto:pedromarinho243@hotmail.com)  
+🔗 [LinkedIn]( https://www.linkedin.com/in/pedromiranda243/ )
+
+<br />
+
+## 📊 GitHub Stats
+
+<div align="center">
+
+<!-- GitHub Readme Stats -->
+[![PedroMiranda243's GitHub Stats](https://github-readme-stats.vercel.app/api?username=PedroMiranda243&show_icons=true&theme=tokyonight)]( https://github.com/anuraghazra/github-readme-stats )
+
+<!-- GitHub Contribution Chart -->
+[![GitHub Contributions](https://ghchart.rshah.org/PedroMiranda243 )](https://github.com/casesandberg/ghchart )
+
+<!-- GitHub Trophies -->
+[![GitHub Trophies](https://github-trophy.vercel.app/api/users/PedroMiranda243 )](https://github.com/ryo-ma/github-trophy )
+
+</div>
+
+<br />
+
+## 🎨 Theme: Tokyo Night
+
+This README uses the **Tokyo Night** theme to keep things sleek, dark, and elegant 🌙.
+
+---
+
+Made with ❤️ by Pedro Miranda Marinho  
