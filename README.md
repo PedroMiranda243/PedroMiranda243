@@ -1,69 +1,55 @@
-<!-- 
-  PedroMiranda243 - GitHub Profile README
-  Theme: Tokyo Night
--->
-
-<div align="center">
-  
-# 👨‍💻 Hello, I'm Pedro Miranda Marinho!
-
-</div>
+<h1 align="center">Hi there, I'm <a href="https://github.com/yourusername" target="_blank">Your Name 👋</a></h1>
 
 <p align="center">
-  <em>A passionate Java Developer | Database Specialist | Cybersecurity Enthusiast | AI Explorer</em>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1000&center=true&width=435&lines=Full-stack+Developer;Machine+Learning+Enthusiast;Lifelong+Learner" alt="Typing SVG" />
 </p>
 
-<br />
-
-<div align="center">
-
-![PedroMiranda243](https://avatars.githubusercontent.com/PedroMiranda243?size=460&u=e7475e84c1b2a7f7d669c5a46285100599306307&s=460)
-
-</div>
-
-<br />
-
-## 🔧 Tech Stack
-
-### 💻 Languages
-```java Python JavaScript HTML CSS```
-
-### 🛠️ Frameworks
-```Spring Boot```
-
-### 🛡️ Tools & Platforms
-```Kali Linux Git GitHub Visual Studio Code Vim Docker Postman Anaconda```
-
-<br />
-
-## 📬 Let's Connect!
-
-📧 [Email me](mailto:pedromarinho243@hotmail.com)  
-🔗 [LinkedIn]( https://www.linkedin.com/in/pedromiranda243/ )
-
-<br />
-
-## 📊 GitHub Stats
-
-<div align="center">
-
-<!-- GitHub Readme Stats -->
-[![PedroMiranda243's GitHub Stats](https://github-readme-stats.vercel.app/api?username=PedroMiranda243&show_icons=true&theme=tokyonight)]( https://github.com/anuraghazra/github-readme-stats )
-
-<!-- GitHub Contribution Chart -->
-[![GitHub Contributions](https://ghchart.rshah.org/PedroMiranda243 )](https://github.com/casesandberg/ghchart )
-
-<!-- GitHub Trophies -->
-[![GitHub Trophies](https://github-trophy.vercel.app/api/users/PedroMiranda243 )](https://github.com/ryo-ma/github-trophy )
-
-</div>
-
-<br />
-
-## 🎨 Theme: Tokyo Night
-
-This README uses the **Tokyo Night** theme to keep things sleek, dark, and elegant 🌙.
+<p align="center">
+  <a href="https://github.com/yourusername">
+    <img src="https://img.shields.io/github/followers/yourusername?label=Follow&style=social" />
+  </a>
+  <a href="mailto:your.email@example.com">
+    <img src="https://img.shields.io/badge/Email-D14836?style=flat&logo=gmail&logoColor=white" />
+  </a>
+  <a href="https://linkedin.com/in/yourprofile">
+    <img src="https://img.shields.io/badge/LinkedIn-blue?style=flat&logo=linkedin&logoColor=white" />
+  </a>
+  <a href="https://yourportfolio.com">
+    <img src="https://img.shields.io/badge/Portfolio-000?style=flat&logo=vercel&logoColor=white" />
+  </a>
+</p>
 
 ---
 
-Made with ❤️ by Pedro Miranda Marinho  
+### 🧑‍💻 About Me
+
+- 🎓 I'm a lifelong learner, currently deep-diving into **AI, web development, and systems programming**.
+- 🚀 Working on projects that mix **creativity, technology and real-world impact**.
+- 🌐 I love open source and contributing to collaborative efforts.
+- 🛠️ Tools of the trade: `JavaScript`, `Python`, `Node.js`, `React`, `Tailwind`, `Docker`, `Git`, `PostgreSQL`.
+
+---
+
+### 🚀 Tech Stack
+
+
+💻 Languages:     JavaScript · Python · TypeScript · C
+🧠 AI/ML:         Pandas · Scikit-Learn · TensorFlow · Pytorch
+🌐 Frontend:      React · Tailwind · HTML · CSS · Vite
+🛠️ Backend:       Node.js · Express · PostgreSQL · MongoDB
+⚙️ DevOps:        Docker · GitHub Actions · NGINX
+📊 GitHub Stats
+<p align="center"> <img src="https://github-readme-stats.vercel.app/api?username=yourusername&show_icons=true&theme=radical&count_private=true&hide_border=true" width="47%" /> <img src="https://github-readme-streak-stats.herokuapp.com/?user=yourusername&theme=radical&hide_border=true" width="47%" /> </p> <p align="center"> <img src="https://github-profile-trophy.vercel.app/?username=yourusername&theme=radical&row=1&no-frame=true" /> </p>
+📚 Recent Projects
+🐾 Virtual Pet Game for Mobile — A Tamagotchi-like experience with geo collectibles and in-game economy.
+<sub>HTML · CSS · JavaScript · Mobile-first design</sub>
+
+🧠 AI-Powered Study Assistant — Notebook viewer & auto quiz creator using LLMs and .ipynb files.
+<sub>Python · LangChain · Streamlit</sub>
+
+🔫 Combat 2600 Remake — Atari-inspired tank battle game with AI, sounds, and maps in Processing.
+<sub>Java · Processing · Game Design</sub>
+
+📫 Let's Connect
+<p align="center"> <a href="https://linkedin.com/in/yourprofile"> <img src="https://img.shields.io/badge/LinkedIn-blue?style=for-the-badge&logo=linkedin&logoColor=white" /> </a> <a href="mailto:your.email@example.com"> <img src="https://img.shields.io/badge/Gmail-red?style=for-the-badge&logo=gmail&logoColor=white" /> </a> <a href="https://yourportfolio.com"> <img src="https://img.shields.io/badge/Portfolio-black?style=for-the-badge&logo=vercel&logoColor=white" /> </a> </p>
+<p align="center"> <img src="https://capsule-render.vercel.app/api?type=waving&color=gradient&height=100&section=footer"/> </p> ```
