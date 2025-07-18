@@ -1,7 +1,7 @@
 <h1 align="center">Hi there, I'm <a href="https://github.com/PedroMiranda243" target="_blank">Pedro Miranda Marinho 👋</a></h1>
 
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1000&center=true&width=500&lines=Java+Dev+%7C+Database+%7C+Cybersecurity+%7C+AI+Explorer" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&pause=1000&center=true&width=700&lines=Java+Dev+%7C+Database+%7C+Cybersecurity+%7C+AI+Explorer" alt="Typing SVG" />
 </p>
 
 <p align="center">
