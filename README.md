@@ -39,8 +39,8 @@ Lost somewhere between reverse-engineering a binary and writing an elegant piece
 ### 🎧 In My Headphones
 
 <p align="left">
-  <a href="https://novatimo.vercel.app/">
-    <img src="https://novatimo.vercel.app/api/spotify" alt="Spotify Recently Played (Clique para conectar sua conta)" />
+
+   <img src="https://spotify-github-profile.vercel.app/api/view?uid=u3shln4thyepv4uviyyobxyt6&cover_image=true&theme=novatimo&bar_color=ff4d4d&font_color=c9d1d9&bg_color=0d1117" alt="Spotify Recently Played" />" />
   </a>
 </p>
 
