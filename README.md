@@ -51,7 +51,8 @@ Lost somewhere between reverse-engineering a binary and writing an elegant piece
 ### 📉 GitHub Echoes
 
 <p align="left">
-  <img src="https://github-readme-streak-stats.herokuapp.com/?user=PedroMiranda243&theme=radical&hide_border=true&background=0d1117&ring=ff4d4d&fire=ff4d4d&currStreakNum=c9d1d9&sideNums=c9d1d9&sideLabels=c9d1d9&dates=c9d1d9" height="192px"/>
+  <img src="https://github-readme-stats-sigma-five.vercel.app/api?username=PedroMiranda243&show_icons=true&hide_border=true&bg_color=0d1117&text_color=c9d1d9&icon_color=ff4d4d&title_color=ff4d4d&ring_color=ff4d4d" height="192px"/>
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=PedroMiranda243&hide_border=true&background=0d1117&ring=ff4d4d&fire=ff4d4d&currStreakNum=c9d1d9&sideNums=c9d1d9&sideLabels=c9d1d9&dates=c9d1d9" height="192px"/>
 </p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=8a0303&height=150&section=footer" width="100%"/>
