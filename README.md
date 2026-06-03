@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=8a0303&height=250&section=header&text=PEDRO%20MIRANDA%20MARINHO&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=8a0303&height=250&section=header&text=pedro%20here&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38" width="100%"/>
 
 ### Cybersecurity x Dev x High gain guitars
 
