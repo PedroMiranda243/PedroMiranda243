@@ -39,8 +39,8 @@ Lost somewhere between reverse-engineering a binary and writing an elegant piece
 ### 🎧 In My Headphones
 
 <p align="left">
-
-   <img src="https://spotify-github-profile.vercel.app/api/view?uid=u3shln4thyepv4uviyyobxyt6&cover_image=true&theme=novatimo&bar_color=ff4d4d&font_color=c9d1d9&bg_color=0d1117" alt="Spotify Recently Played" />" />
+  <a href="https://open.spotify.com/user/u3shln4thyepv4uviyyobxyt6">
+    <img src="https://spotify-recently-played-readme.vercel.app/api?user=u3shln4thyepv4uviyyobxyt6" alt="Spotify Recently Played" />
   </a>
 </p>
 
@@ -52,7 +52,6 @@ Lost somewhere between reverse-engineering a binary and writing an elegant piece
 
 <p align="left">
   <img src="https://github-readme-streak-stats.herokuapp.com/?user=PedroMiranda243&theme=radical&hide_border=true&background=0d1117&ring=ff4d4d&fire=ff4d4d&currStreakNum=c9d1d9&sideNums=c9d1d9&sideLabels=c9d1d9&dates=c9d1d9" height="192px"/>
-  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=PedroMiranda243&show_icons=true&hide_border=true&layout=compact&bg_color=0d1117&text_color=c9d1d9&title_color=ff4d4d" height="192px"/>
 </p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=8a0303&height=150&section=footer" width="100%"/>
