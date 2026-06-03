@@ -7,9 +7,9 @@
 <br>
 
 <p align="left">
-  <a href="https://linkedin.com/in/pedromiranda243"><img src="https://img.shields.io/badge/LinkedIn-%23121212.svg?style=for-the-badge&logo=linkedin&logoColor=ff4d4d&color=121212&labelColor=121212" alt="LinkedIn"></a>
-  <a href="https://discord.com/users/picolascage243"><img src="https://img.shields.io/badge/Discord-%23121212.svg?style=for-the-badge&logo=discord&logoColor=ff4d4d&color=121212&labelColor=121212" alt="Discord"></a>
-  <a href="https://open.spotify.com/user/u3shln4thyepv4uviyyobxyt6"><img src="https://img.shields.io/badge/Spotify-%23121212.svg?style=for-the-badge&logo=spotify&logoColor=ff4d4d&color=121212&labelColor=121212" alt="Spotify"></a>
+  <a href="https://linkedin.com/in/pedromiranda243"><img src="https://img.shields.io/badge/-LinkedIn-121212?style=for-the-badge&logo=LinkedIn&logoColor=ff4d4d&v=2" alt="LinkedIn"></a>
+  <a href="https://discord.com/users/picolascage243"><img src="https://img.shields.io/badge/-Discord-121212?style=for-the-badge&logo=discord&logoColor=ff4d4d" alt="Discord"></a>
+  <a href="https://open.spotify.com/user/u3shln4thyepv4uviyyobxyt6"><img src="https://img.shields.io/badge/-Spotify-121212?style=for-the-badge&logo=spotify&logoColor=ff4d4d" alt="Spotify"></a>
 </p>
 
 ---
