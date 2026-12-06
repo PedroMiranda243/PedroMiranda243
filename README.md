@@ -40,7 +40,7 @@ Lost somewhere between reverse-engineering a binary and writing an elegant piece
 
 <p align="left">
   <a href="https://open.spotify.com/user/u3shln4thyepv4uviyyobxyt6">
-    <img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=u3shln4thyepv4uviyyobxyt6" alt="Spotify Recently Played" />
+    <img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=u3shln4thyepv4uviyyobxyt6&bg_color=0d1117&text_color=c9d1d9&artist_color=ff4d4d&meta_color=8b949e&accent_color=ff4d4d&logo_color=ff4d4d&radius=5&width=467&footer=wave" alt="Spotify Recently Played" />
   </a>
 </p>
 
@@ -51,8 +51,8 @@ Lost somewhere between reverse-engineering a binary and writing an elegant piece
 ### 📉 GitHub Echoes
 
 <p align="left">
-  <img src="https://github-stats-extended.vercel.app/api?username=PedroMiranda243&show_icons=true&hide_border=true&bg_color=0d1117&text_color=c9d1d9&icon_color=ff4d4d&title_color=ff4d4d&ring_color=ff4d4d" height="192px"/>
-  <img src="https://streak-stats.demolab.com/?user=PedroMiranda243&theme=radical&hide_border=true&background=0d1117&ring=ff4d4d&fire=ff4d4d" height="192px"/>
+  <img src="https://github-stats-extended.vercel.app/api?username=PedroMiranda243&show_icons=true&hide_border=true&bg_color=0d1117&text_color=c9d1d9&icon_color=ff4d4d&title_color=ff4d4d&ring_color=ff4d4d" width="48%"/>
+  <img src="https://streak-stats.demolab.com/?user=PedroMiranda243&theme=radical&hide_border=true&background=0d1117&ring=ff4d4d&fire=ff4d4d" width="51%"/>
 </p>
 
 <img src="https://capsule-render.vercel.app/api?type=waving&color=8a0303&height=150&section=footer" width="100%"/>
