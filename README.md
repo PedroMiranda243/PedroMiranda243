@@ -7,7 +7,7 @@
 <br>
 
 <p align="left">
-  <a href="https://linkedin.com/in/pedromiranda243"><img src="https://img.shields.io/badge/-LinkedIn-121212?style=for-the-badge&logo=LinkedIn&logoColor=ff4d4d&v=2" alt="LinkedIn"></a>
+  <a href="https://linkedin.com/in/pedromiranda243"><img src="https://img.shields.io/badge/-LinkedIn-121212?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSIjZmY0ZDRkIiBkPSJNMjAuNDQ3IDIwLjQ1MmgtMy41NTR2LTUuNTY5YzAtMS4zMjgtLjAyNy0zLjAzNy0xLjg1Mi0zLjAzNy0xLjg1MyAwLTIuMTM2IDEuNDQ1LTIuMTM2IDIuOTM5djUuNjY3SDkuMzUxVjloMy40MTR2MS41NjFoLjA0NmMuNDc3LS45IDEuNjM3LTEuODUgMy4zNy0xLjg1IDMuNjAxIDAgNC4yNjcgMi4zNyA0LjI2NyA1LjQ1NXY2LjI4NnpNNS4zMzcgNy40MzNjLTEuMTQ0IDAtMi4wNjMtLjkyNi0yLjA2My0yLjA2NSAwLTEuMTM4LjkyLTIuMDYzIDIuMDYzLTIuMDYzIDEuMTQgMCAyLjA2NC45MjUgMi4wNjQgMi4wNjMgMCAxLjEzOS0uOTI1IDIuMDY1LTIuMDY0IDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D" alt="LinkedIn"></a>
   <a href="https://discord.com/users/picolascage243"><img src="https://img.shields.io/badge/-Discord-121212?style=for-the-badge&logo=discord&logoColor=ff4d4d" alt="Discord"></a>
   <a href="https://open.spotify.com/user/u3shln4thyepv4uviyyobxyt6"><img src="https://img.shields.io/badge/-Spotify-121212?style=for-the-badge&logo=spotify&logoColor=ff4d4d" alt="Spotify"></a>
 </p>
