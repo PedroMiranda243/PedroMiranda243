@@ -1,0 +1,32 @@
+name: Listening stats card
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the card
+        run: python3 .github/scripts/listening_card.py --user PedroMiranda243 --out assets/listening-stats.svg
+
+      - name: Commit if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -f assets/listening-stats.svg ]; then
+            git add assets/listening-stats.svg
+          fi
+          if git diff --cached --quiet; then
+            echo "No changes"
+          else
+            git commit -m "chore: update listening stats card"
+            git push
+          fi
