@@ -49,7 +49,7 @@
 
 ### 📉 GitHub Echoes
 
-<p align="left">
+<p align="center">
   <img src="https://github-stats-extended.vercel.app/api?username=PedroMiranda243&show_icons=true&hide_border=true&bg_color=0d1117&text_color=c9d1d9&icon_color=ff4d4d&title_color=ff4d4d&ring_color=ff4d4d" width="48%"/>
   <img src="https://streak-stats.demolab.com/?user=PedroMiranda243&hide_border=true&background=0d1117&ring=ff4d4d&fire=ff4d4d&currStreakNum=ff4d4d&sideNums=c9d1d9&currStreakLabel=ff4d4d&sideLabels=8b949e&dates=8b949e&stroke=30363d" width="51%"/>
 </p>
