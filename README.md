@@ -1,12 +1,10 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=8a0303&height=250&section=header&text=pedro%20here&fontSize=50&fontColor=ffffff&animation=fadeIn&fontAlignY=38" width="100%"/>
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,45:5c0000,100:8a0303&height=250&section=header&text=pedro%20here&fontSize=62&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Cybersecurity%20%C3%97%20Dev%20%C3%97%20High%20gain%20guitars&descSize=17&descAlignY=57" width="100%"/>
 
-### Cybersecurity x Dev x High gain guitars
+<p align="center">
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3200&pause=1000&color=FF4D4D&center=true&vCenter=true&width=620&lines=Finding+silence+in+the+static.;Structuring+the+chaos+through+code+and+chords.;Reverse-engineering+binaries+%2F%2F+writing+elegant+software." alt="Finding silence in the static. Structuring the chaos through code and chords."/>
+</p>
 
-*Finding silence in the static. Structuring the chaos through code and chords.* 🥀
-
-<br>
-
-<p align="left">
+<p align="center">
   <a href="https://linkedin.com/in/pedromiranda243"><img src="https://img.shields.io/badge/-LinkedIn-121212?style=for-the-badge&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyByb2xlPSJpbWciIHZpZXdCb3g9IjAgMCAyNCAyNCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBmaWxsPSIjZmY0ZDRkIiBkPSJNMjAuNDQ3IDIwLjQ1MmgtMy41NTR2LTUuNTY5YzAtMS4zMjgtLjAyNy0zLjAzNy0xLjg1Mi0zLjAzNy0xLjg1MyAwLTIuMTM2IDEuNDQ1LTIuMTM2IDIuOTM5djUuNjY3SDkuMzUxVjloMy40MTR2MS41NjFoLjA0NmMuNDc3LS45IDEuNjM3LTEuODUgMy4zNy0xLjg1IDMuNjAxIDAgNC4yNjcgMi4zNyA0LjI2NyA1LjQ1NXY2LjI4NnpNNS4zMzcgNy40MzNjLTEuMTQ0IDAtMi4wNjMtLjkyNi0yLjA2My0yLjA2NSAwLTEuMTM4LjkyLTIuMDYzIDIuMDYzLTIuMDYzIDEuMTQgMCAyLjA2NC45MjUgMi4wNjQgMi4wNjMgMCAxLjEzOS0uOTI1IDIuMDY1LTIuMDY0IDIuMDY1em0xLjc4MiAxMy4wMTlIMy41NTVWOWgzLjU2NHYxMS40NTJ6TTIyLjIyNSAwSDEuNzcxQy43OTIgMCAwIC43NzQgMCAxLjcyOXYyMC41NDJDMCAyMy4yMjcuNzkyIDI0IDEuNzcxIDI0aDIwLjQ1MUMyMy4yIDI0IDI0IDIzLjIyNyAyNCAyMi4yNzFWMS43MjlDMjQgLjc3NCAyMy4yIDAgMjIuMjIyIDBoLjAwM3oiLz48L3N2Zz4%3D" alt="LinkedIn"></a>
   <a href="https://discord.com/users/picolascage243"><img src="https://img.shields.io/badge/-Discord-121212?style=for-the-badge&logo=discord&logoColor=ff4d4d" alt="Discord"></a>
   <a href="https://open.spotify.com/user/u3shln4thyepv4uviyyobxyt6"><img src="https://img.shields.io/badge/-Spotify-121212?style=for-the-badge&logo=spotify&logoColor=ff4d4d" alt="Spotify"></a>
