@@ -10,15 +10,19 @@ Usage:
 Layouts: full (520x384), side (310x431, sits beside the 520x431 Spotify card),
 compact (520x248, a short card for under it).
 
-If the account has no listens or no statistics yet, nothing is written.
+Statistics come from ListenBrainz when it has calculated them. Until it has (it does that
+once a day, and a large import can take longer), the card is counted here straight from the
+listen history instead, so it never goes stale. With no listens at all, nothing is written.
 """
 import argparse
+import collections
 import datetime
 import html
 import json
 import math
 import os
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -44,22 +48,114 @@ WEEK_RANGES = [
 ]
 
 
-def get(path, **params):
-    """GET a ListenBrainz endpoint. Returns the payload, or None for 204 No Content."""
+def request(path, **params):
+    """GET a ListenBrainz endpoint. Returns (payload or None for 204 No Content, headers).
+    Waits and retries when rate limited (429) or when the server hiccups (5xx)."""
     url = API + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "github-profile-listening-card/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            if resp.status == 204:
-                return None
-            body = resp.read()
-    except urllib.error.HTTPError as err:
-        sys.exit("ListenBrainz returned HTTP " + str(err.code) + " for " + path)
+    req = urllib.request.Request(url, headers={"User-Agent": "github-profile-listening-card/1.1"})
+    for attempt in range(6):
+        try:
+            with urllib.request.urlopen(req, timeout=60) as resp:
+                headers = resp.headers
+                if resp.status == 204:
+                    return None, headers
+                body = resp.read()
+            break
+        except urllib.error.HTTPError as err:
+            if err.code == 429 or err.code >= 500:
+                wait = int(err.headers.get("X-RateLimit-Reset-In") or 0) + 1 if err.code == 429 else 5 * (attempt + 1)
+                time.sleep(min(wait, 60))
+                continue
+            sys.exit("ListenBrainz returned HTTP " + str(err.code) + " for " + path)
+        except urllib.error.URLError:
+            time.sleep(5 * (attempt + 1))
+    else:
+        sys.exit("ListenBrainz did not answer for " + path)
     if not body:
-        return None
-    return json.loads(body).get("payload")
+        return None, headers
+    return json.loads(body).get("payload"), headers
+
+
+def get(path, **params):
+    return request(path, **params)[0]
+
+
+def listens(user):
+    """Every listen of the user, newest first, read 1000 at a time.
+
+    Pages overlap by one second so that listens sharing a timestamp at the edge of a page are
+    not lost; the overlap is dropped again by remembering what was already seen there."""
+    path = "user/" + urllib.parse.quote(user) + "/listens"
+    max_ts = int(time.time()) + 60
+    edge = set()
+
+    def key(item):
+        meta = item.get("track_metadata") or {}
+        return (item.get("listened_at"), item.get("recording_msid")
+                or (meta.get("track_name"), meta.get("artist_name")))
+
+    while True:
+        payload, headers = request(path, count=1000, max_ts=max_ts)
+        page = (payload or {}).get("listens") or []
+        fresh = [item for item in page if key(item) not in edge]
+        if not fresh:
+            return
+        for item in fresh:
+            yield item
+        last = page[-1]["listened_at"]
+        edge = {key(item) for item in page if item["listened_at"] == last}
+        max_ts = last + 1
+        if int(headers.get("X-RateLimit-Remaining") or 10) <= 1:
+            time.sleep(int(headers.get("X-RateLimit-Reset-In") or 1) + 1)
+
+
+def from_history(user, plays, now=None):
+    """The same numbers as the card shows, counted from the raw listen history."""
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    monday = (now - datetime.timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
+    this_week = monday.timestamp()
+    last_week = (monday - datetime.timedelta(days=7)).timestamp()
+    artists = collections.Counter()
+    releases, tracks = set(), set()
+    weeks = {"THIS WEEK": collections.Counter(), "LAST WEEK": collections.Counter()}
+    oldest = None
+    seen = 0
+    for item in listens(user):
+        seen += 1
+        meta = item.get("track_metadata") or {}
+        artist = meta.get("artist_name") or ""
+        track = meta.get("track_name") or ""
+        release = meta.get("release_name") or ""
+        if artist:
+            artists[artist] += 1
+        if release:
+            releases.add((release.lower(), artist.lower()))
+        if track:
+            tracks.add((track.lower(), artist.lower()))
+        ts = item["listened_at"]
+        oldest = ts if oldest is None else min(oldest, ts)
+        if ts >= this_week:
+            weeks["THIS WEEK"][(track, artist)] += 1
+        elif ts >= last_week:
+            weeks["LAST WEEK"][(track, artist)] += 1
+    print("Counted", seen, "listens from the history.")
+    week_track = None
+    for label in ("THIS WEEK", "LAST WEEK"):
+        if weeks[label]:
+            (track, artist), n = weeks[label].most_common(1)[0]
+            week_track = {"label": label, "name": track, "artist": artist, "plays": n}
+            break
+    return {
+        "since": oldest,
+        "plays": int(plays),
+        "artists": len(artists),
+        "albums": len(releases),
+        "tracks": len(tracks),
+        "top_artists": [{"name": a, "plays": n} for a, n in artists.most_common(5)],
+        "week_track": week_track,
+    }
 
 
 def fetch(user):
@@ -71,10 +167,11 @@ def fetch(user):
         return None
 
     artists = get(stats + "artists", range="all_time", count=5)
+    if not artists:
+        print("ListenBrainz has not calculated the statistics yet; counting them from the history.")
+        return from_history(user, count)
     releases = get(stats + "releases", range="all_time", count=1)
     recordings = get(stats + "recordings", range="all_time", count=1)
-    if not artists:
-        return None
 
     oldest = (get(base + "listens", min_ts=EPOCH_2002, count=1) or {}).get("listens") or []
     since = oldest[0]["listened_at"] if oldest else None
@@ -397,7 +494,7 @@ def main():
     else:
         data = fetch(args.user)
         if data is None:
-            print("No listens or statistics on ListenBrainz yet; leaving the card as it is.")
+            print("No listens on ListenBrainz yet; leaving the card as it is.")
             return
 
     svg = render(data, layout=args.layout)
