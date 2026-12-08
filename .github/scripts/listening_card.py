@@ -4,8 +4,11 @@
 Data comes from the public ListenBrainz API, which needs no key.
 
 Usage:
-  python3 listening_card.py --user PedroMiranda243 --out assets/listening-stats.svg
+  python3 listening_card.py --user PedroMiranda243 --layout side --out assets/listening-stats.svg
   python3 listening_card.py --sample data.json --out preview.svg
+
+Layouts: full (520x384), side (310x431, sits beside the 520x431 Spotify card),
+compact (520x248, a short card for under it).
 
 If the account has no listens or no statistics yet, nothing is written.
 """
@@ -13,6 +16,7 @@ import argparse
 import datetime
 import html
 import json
+import math
 import os
 import sys
 import urllib.error
@@ -124,13 +128,7 @@ def subline(d, now):
         since.day, since.strftime("%b"), since.year, num(round(d["plays"] / days)))
 
 
-def render(d, now=None):
-    now = now or datetime.datetime.now(datetime.timezone.utc)
-    width = 520
-    height = 384
-    out = []
-    add = out.append
-
+def open_card(add, width, height):
     add('<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" '
         'role="img" aria-labelledby="title">'.format(w=width, h=height))
     add('<title id="title">Listening stats</title>')
@@ -143,6 +141,7 @@ def render(d, now=None):
     add(".lbl{font-weight:600;font-size:9.5px;letter-spacing:1.2px;fill:" + META + "}")
     add(".rank{font-weight:700;font-size:11px;fill:" + ACCENT + "}")
     add(".name{font-weight:600;font-size:12.5px;fill:" + TEXT + "}")
+    add(".sm{font-size:11.5px}")
     add(".plays{font-size:11.5px;fill:" + META + "}")
     add(".wk{font-weight:600;font-size:12px;fill:" + TEXT + "}")
     add(".wka{font-size:12px;fill:" + ACCENT + "}")
@@ -162,6 +161,39 @@ def render(d, now=None):
 
     add('<rect x="0.5" y="0.5" width="{}" height="{}" rx="5" fill="{}" stroke="{}"/>'.format(
         width - 1, height - 1, BG, BORDER))
+
+
+def dot_waves(add, width, h):
+    """A band of dotted waves along the bottom, in the same style and position as the
+    footer of the Spotify card, so the two cards match side by side.
+
+    Five strands of dots on a 6.6 px grid; the middle strand is the shortest and brightest,
+    the outer ones longer and fainter, so the band fades out towards both edges."""
+    cy = h - 19.5
+    step = 6.6
+    centre = width / 2.0
+    half = int((centre - 22) // step)
+    strands = [(0.5, 0.42), (0.4, 0.66), (0.3, 0.84), (0.2, 0.95), (0.1, 1.0)]
+    add('<g stroke="{}" stroke-width="1.7" stroke-linecap="round" fill="none">'.format(META))
+    for k, (opacity, share) in enumerate(strands):
+        n = int(round(half * share))
+        dots = []
+        for i in range(-n, n + 1):
+            x = centre + i * step
+            y = (cy
+                 + 5.4 * math.sin(x / 42.0 + k * 1.3)
+                 + 2.8 * math.sin(x / 23.0 - k * 0.95))
+            dots.append("M{:.1f} {:.1f}h.01".format(x, y))
+        add('<path opacity="{}" d="{}"/>'.format(opacity, "".join(dots)))
+    add("</g>")
+
+
+def render_full(d, now):
+    width = 520
+    height = 384
+    out = []
+    add = out.append
+    open_card(add, width, height)
 
     # Header
     add('<text x="20" y="34"><tspan class="brand">Listening</tspan>'
@@ -214,17 +246,139 @@ def render(d, now=None):
         add('<text x="108" y="336" class="plays">nothing played yet</text>')
     add("</g>")
 
-    # Footer waves, like the profile header and footer
-    h = height
-    add('<g clip-path="url(#card)">')
-    add('<path d="M0 {a} C 140 {b}, 260 {c}, 380 {d} S 520 {e}, 520 {e} L 520 {h} L 0 {h} Z" fill="{col}" '
-        'opacity="0.18"/>'.format(a=h - 20, b=h - 40, c=h - 2, d=h - 22, e=h - 30, h=h, col=ACCENT))
-    add('<path d="M0 {a} C 120 {b}, 300 {c}, 400 {d} S 520 {e}, 520 {e} L 520 {h} L 0 {h} Z" fill="{col}" '
-        'opacity="0.6"/>'.format(a=h - 10, b=h - 26, c=h, d=h - 14, e=h - 18, h=h, col=DARK))
-    add("</g>")
-
+    dot_waves(add, width, height)
     add("</svg>")
     return NL.join(out) + NL
+
+
+def render_side(d, now):
+    """Narrow card, the same height as the Spotify card, to sit beside it."""
+    width = 310
+    height = 431
+    out = []
+    add = out.append
+    open_card(add, width, height)
+    right = width - 20
+
+    add('<text x="20" y="32"><tspan class="brand">Listening</tspan>'
+        '<tspan class="head" dx="6">Stats</tspan></text>')
+    add('<text x="20" y="50" class="sub">{}</text>'.format(esc(subline(d, now))))
+    add('<line x1="20" x2="{}" y1="64" y2="64" stroke="{}"/>'.format(right, LINE))
+
+    stats = [("PLAYS", d["plays"]), ("ARTISTS", d["artists"]),
+             ("ALBUMS", d["albums"]), ("TRACKS", d["tracks"])]
+    for i, (label, value) in enumerate(stats):
+        cx = 87 if i % 2 == 0 else 223
+        y = 94 + (i // 2) * 46
+        add('<g class="fade" style="animation-delay:{}ms">'.format(100 + i * 80))
+        add('<text x="{}" y="{}" text-anchor="middle" class="num">{}</text>'.format(cx, y, num(value)))
+        add('<text x="{}" y="{}" text-anchor="middle" class="lbl">{}</text>'.format(cx, y + 17, label))
+        add("</g>")
+    add('<line x1="20" x2="{}" y1="170" y2="170" stroke="{}"/>'.format(right, LINE))
+
+    add('<text x="20" y="192" class="lbl">TOP ARTISTS · ALL TIME</text>')
+    artists = d["top_artists"][:5]
+    top_plays = max([a["plays"] for a in artists] or [1]) or 1
+    bar_x = 42
+    bar_max = right - bar_x
+    for i, artist in enumerate(artists):
+        y = 216 + i * 28
+        delay = 350 + i * 110
+        bar_w = max(4, round(bar_max * artist["plays"] / top_plays))
+        add('<g class="fade" style="animation-delay:{}ms">'.format(delay))
+        add('<text x="20" y="{}" class="rank">{:02d}</text>'.format(y, i + 1))
+        add('<text x="{}" y="{}" class="name">{}</text>'.format(bar_x, y, esc(clip(artist["name"], 24))))
+        add('<text x="{}" y="{}" text-anchor="end" class="plays">{}</text>'.format(right, y, num(artist["plays"])))
+        add('<rect x="{}" y="{}" width="{}" height="3" rx="1.5" fill="{}"/>'.format(bar_x, y + 6, bar_max, LINE))
+        add('<rect class="bar" style="animation-delay:{}ms" x="{}" y="{}" width="{}" height="3" rx="1.5" '
+            'fill="url(#barfill)"/>'.format(delay, bar_x, y + 6, bar_w))
+        add("</g>")
+    add('<line x1="20" x2="{}" y1="348" y2="348" stroke="{}"/>'.format(right, LINE))
+
+    week = d.get("week_track")
+    add('<g class="fade" style="animation-delay:950ms">')
+    if week:
+        add('<text x="20" y="370" class="lbl">{}</text>'.format(esc(week["label"])))
+        add('<text x="{}" y="370" text-anchor="end" class="plays">{} plays</text>'.format(right, num(week["plays"])))
+        add('<text x="20" y="389"><tspan class="wk">{}</tspan><tspan class="wka" dx="6">{}</tspan></text>'.format(
+            esc(clip(week["name"], 22)), esc(clip(week["artist"], 16))))
+    else:
+        add('<text x="20" y="370" class="lbl">THIS WEEK</text>')
+        add('<text x="20" y="389" class="plays">nothing played yet</text>')
+    add("</g>")
+
+    dot_waves(add, width, height)
+    add("</svg>")
+    return NL.join(out) + NL
+
+
+def render_compact(d, now):
+    """Short, wide card for under the Spotify card: totals on the left, top artists on the right."""
+    width = 520
+    height = 248
+    out = []
+    add = out.append
+    open_card(add, width, height)
+
+    add('<text x="20" y="32"><tspan class="brand">Listening</tspan>'
+        '<tspan class="head" dx="6">Stats</tspan></text>')
+    add('<text x="500" y="32" text-anchor="end" class="sub">{}</text>'.format(esc(subline(d, now))))
+    add('<line x1="20" x2="500" y1="48" y2="48" stroke="{}"/>'.format(LINE))
+
+    stats = [("PLAYS", d["plays"]), ("ARTISTS", d["artists"]),
+             ("ALBUMS", d["albums"]), ("TRACKS", d["tracks"])]
+    for i, (label, value) in enumerate(stats):
+        cx = 62 if i % 2 == 0 else 158
+        y = 86 + (i // 2) * 52
+        add('<g class="fade" style="animation-delay:{}ms">'.format(100 + i * 80))
+        add('<text x="{}" y="{}" text-anchor="middle" class="num">{}</text>'.format(cx, y, num(value)))
+        add('<text x="{}" y="{}" text-anchor="middle" class="lbl">{}</text>'.format(cx, y + 17, label))
+        add("</g>")
+    add('<line x1="210" x2="210" y1="62" y2="170" stroke="{}"/>'.format(LINE))
+
+    add('<text x="226" y="72" class="lbl">TOP ARTISTS · ALL TIME</text>')
+    add('<text x="500" y="72" text-anchor="end" class="lbl">PLAYS</text>')
+    artists = d["top_artists"][:5]
+    top_plays = max([a["plays"] for a in artists] or [1]) or 1
+    bar_x = 388
+    bar_max = 60
+    for i, artist in enumerate(artists):
+        y = 96 + i * 19
+        delay = 350 + i * 110
+        bar_w = max(3, round(bar_max * artist["plays"] / top_plays))
+        add('<g class="fade" style="animation-delay:{}ms">'.format(delay))
+        add('<text x="226" y="{}" class="rank">{:02d}</text>'.format(y, i + 1))
+        add('<text x="248" y="{}" class="name sm">{}</text>'.format(y, esc(clip(artist["name"], 21))))
+        add('<rect x="{}" y="{}" width="{}" height="5" rx="2.5" fill="{}"/>'.format(bar_x, y - 6, bar_max, LINE))
+        add('<rect class="bar" style="animation-delay:{}ms" x="{}" y="{}" width="{}" height="5" rx="2.5" '
+            'fill="url(#barfill)"/>'.format(delay, bar_x, y - 6, bar_w))
+        add('<text x="500" y="{}" text-anchor="end" class="plays">{}</text>'.format(y, num(artist["plays"])))
+        add("</g>")
+    add('<line x1="20" x2="500" y1="184" y2="184" stroke="{}"/>'.format(LINE))
+
+    week = d.get("week_track")
+    add('<g class="fade" style="animation-delay:950ms">')
+    if week:
+        add('<text x="20" y="206" class="lbl">{}</text>'.format(esc(week["label"])))
+        add('<text x="108" y="206"><tspan class="wk">{}</tspan><tspan class="wka" dx="6">{}</tspan></text>'.format(
+            esc(clip(week["name"], 28)), esc(clip(week["artist"], 22))))
+        add('<text x="500" y="206" text-anchor="end" class="plays">{} plays</text>'.format(num(week["plays"])))
+    else:
+        add('<text x="20" y="206" class="lbl">THIS WEEK</text>')
+        add('<text x="108" y="206" class="plays">nothing played yet</text>')
+    add("</g>")
+
+    dot_waves(add, width, height)
+    add("</svg>")
+    return NL.join(out) + NL
+
+
+LAYOUTS = {"full": render_full, "side": render_side, "compact": render_compact}
+
+
+def render(d, now=None, layout="full"):
+    now = now or datetime.datetime.now(datetime.timezone.utc)
+    return LAYOUTS[layout](d, now)
 
 
 def main():
@@ -232,6 +386,9 @@ def main():
     parser.add_argument("--user", default="PedroMiranda243")
     parser.add_argument("--out", default="assets/listening-stats.svg")
     parser.add_argument("--sample", help="render from a JSON file instead of calling the API")
+    parser.add_argument("--layout", choices=sorted(LAYOUTS), default="full",
+                        help="full: 520x384 card; side: 310x431, to sit beside the Spotify card; "
+                             "compact: 520x248, short card for under it")
     args = parser.parse_args()
 
     if args.sample:
@@ -243,7 +400,7 @@ def main():
             print("No listens or statistics on ListenBrainz yet; leaving the card as it is.")
             return
 
-    svg = render(data)
+    svg = render(data, layout=args.layout)
     folder = os.path.dirname(args.out)
     if folder:
         os.makedirs(folder, exist_ok=True)
