@@ -27,7 +27,7 @@ text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}
 <text x="20" y="50" class="sub">listening since 9 Mar 2022 · ~101 plays a day</text>
 <line x1="20" x2="290" y1="64" y2="64" stroke="#21262d"/>
 <g class="fade" style="animation-delay:100ms">
-<text x="87" y="94" text-anchor="middle" class="num">174,476</text>
+<text x="87" y="94" text-anchor="middle" class="num">174,611</text>
 <text x="87" y="111" text-anchor="middle" class="lbl">PLAYS</text>
 </g>
 <g class="fade" style="animation-delay:180ms">
@@ -47,7 +47,7 @@ text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}
 <g class="fade" style="animation-delay:350ms">
 <text x="20" y="216" class="rank">01</text>
 <text x="42" y="216" class="name">Arctic Monkeys</text>
-<text x="290" y="216" text-anchor="end" class="plays">30,201</text>
+<text x="290" y="216" text-anchor="end" class="plays">30,230</text>
 <rect x="42" y="222" width="248" height="3" rx="1.5" fill="#21262d"/>
 <rect class="bar" style="animation-delay:350ms" x="42" y="222" width="248" height="3" rx="1.5" fill="url(#barfill)"/>
 </g>
@@ -82,8 +82,8 @@ text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}
 <line x1="20" x2="290" y1="348" y2="348" stroke="#21262d"/>
 <g class="fade" style="animation-delay:950ms">
 <text x="20" y="370" class="lbl">THIS WEEK</text>
-<text x="290" y="370" text-anchor="end" class="plays">4 plays</text>
-<text x="20" y="389"><tspan class="wk">Youngest Daughter</tspan><tspan class="wka" dx="6">Superheaven</tspan></text>
+<text x="290" y="370" text-anchor="end" class="plays">10 plays</text>
+<text x="20" y="389"><tspan class="wk">Outside</tspan><tspan class="wka" dx="6">Staind</tspan></text>
 </g>
 <g stroke="#8b949e" stroke-width="1.7" stroke-linecap="round" fill="none">
 <path opacity="0.5" d="M102.2 412.3h.01M108.8 411.5h.01M115.4 410.9h.01M122.0 410.4h.01M128.6 410.1h.01M135.2 410.0h.01M141.8 409.9h.01M148.4 409.9h.01M155.0 409.9h.01M161.6 409.9h.01M168.2 409.8h.01M174.8 409.6h.01M181.4 409.3h.01M188.0 408.9h.01M194.6 408.4h.01M201.2 407.9h.01M207.8 407.3h.01"/>
