@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="431" viewBox="0 0 310 431" role="img" aria-labelledby="title">
+<title id="title">Listening stats</title>
+<style>
+text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}
+.brand{font-weight:700;font-size:15px;fill:#ff4d4d}
+.head{font-weight:600;font-size:15px;fill:#c9d1d9}
+.sub{font-size:11px;fill:#8b949e}
+.num{font-weight:700;font-size:20px;fill:#c9d1d9}
+.lbl{font-weight:600;font-size:9.5px;letter-spacing:1.2px;fill:#8b949e}
+.rank{font-weight:700;font-size:11px;fill:#ff4d4d}
+.name{font-weight:600;font-size:12.5px;fill:#c9d1d9}
+.sm{font-size:11.5px}
+.plays{font-size:11.5px;fill:#8b949e}
+.wk{font-weight:600;font-size:12px;fill:#c9d1d9}
+.wka{font-size:12px;fill:#ff4d4d}
+.fade{opacity:0;animation:fade .6s ease-out forwards}
+.bar{transform-box:fill-box;transform-origin:left center;transform:scaleX(0);animation:grow 1s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes fade{to{opacity:1}}
+@keyframes grow{to{transform:scaleX(1)}}
+</style>
+<defs>
+<clipPath id="card"><rect x="0.5" y="0.5" width="309" height="430" rx="5"/></clipPath>
+<linearGradient id="barfill" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#8a0303"/><stop offset="1" stop-color="#ff4d4d"/></linearGradient>
+</defs>
+<rect x="0.5" y="0.5" width="309" height="430" rx="5" fill="#0d1117" stroke="#30363d"/>
+<text x="20" y="32"><tspan class="brand">Listening</tspan><tspan class="head" dx="6">Stats</tspan></text>
+<text x="20" y="50" class="sub">listening since 9 Mar 2022 · ~101 plays a day</text>
+<line x1="20" x2="290" y1="64" y2="64" stroke="#21262d"/>
+<g class="fade" style="animation-delay:100ms">
+<text x="87" y="94" text-anchor="middle" class="num">174,476</text>
+<text x="87" y="111" text-anchor="middle" class="lbl">PLAYS</text>
+</g>
+<g class="fade" style="animation-delay:180ms">
+<text x="223" y="94" text-anchor="middle" class="num">2,119</text>
+<text x="223" y="111" text-anchor="middle" class="lbl">ARTISTS</text>
+</g>
+<g class="fade" style="animation-delay:260ms">
+<text x="87" y="140" text-anchor="middle" class="num">4,724</text>
+<text x="87" y="157" text-anchor="middle" class="lbl">ALBUMS</text>
+</g>
+<g class="fade" style="animation-delay:340ms">
+<text x="223" y="140" text-anchor="middle" class="num">9,446</text>
+<text x="223" y="157" text-anchor="middle" class="lbl">TRACKS</text>
+</g>
+<line x1="20" x2="290" y1="170" y2="170" stroke="#21262d"/>
+<text x="20" y="192" class="lbl">TOP ARTISTS · ALL TIME</text>
+<g class="fade" style="animation-delay:350ms">
+<text x="20" y="216" class="rank">01</text>
+<text x="42" y="216" class="name">Arctic Monkeys</text>
+<text x="290" y="216" text-anchor="end" class="plays">30,201</text>
+<rect x="42" y="222" width="248" height="3" rx="1.5" fill="#21262d"/>
+<rect class="bar" style="animation-delay:350ms" x="42" y="222" width="248" height="3" rx="1.5" fill="url(#barfill)"/>
+</g>
+<g class="fade" style="animation-delay:460ms">
+<text x="20" y="244" class="rank">02</text>
+<text x="42" y="244" class="name">Red Hot Chili Peppers</text>
+<text x="290" y="244" text-anchor="end" class="plays">12,461</text>
+<rect x="42" y="250" width="248" height="3" rx="1.5" fill="#21262d"/>
+<rect class="bar" style="animation-delay:460ms" x="42" y="250" width="102" height="3" rx="1.5" fill="url(#barfill)"/>
+</g>
+<g class="fade" style="animation-delay:570ms">
+<text x="20" y="272" class="rank">03</text>
+<text x="42" y="272" class="name">the peggies</text>
+<text x="290" y="272" text-anchor="end" class="plays">8,595</text>
+<rect x="42" y="278" width="248" height="3" rx="1.5" fill="#21262d"/>
+<rect class="bar" style="animation-delay:570ms" x="42" y="278" width="71" height="3" rx="1.5" fill="url(#barfill)"/>
+</g>
+<g class="fade" style="animation-delay:680ms">
+<text x="20" y="300" class="rank">04</text>
+<text x="42" y="300" class="name">Angra</text>
+<text x="290" y="300" text-anchor="end" class="plays">6,891</text>
+<rect x="42" y="306" width="248" height="3" rx="1.5" fill="#21262d"/>
+<rect class="bar" style="animation-delay:680ms" x="42" y="306" width="57" height="3" rx="1.5" fill="url(#barfill)"/>
+</g>
+<g class="fade" style="animation-delay:790ms">
+<text x="20" y="328" class="rank">05</text>
+<text x="42" y="328" class="name">Charlie Brown Jr.</text>
+<text x="290" y="328" text-anchor="end" class="plays">6,186</text>
+<rect x="42" y="334" width="248" height="3" rx="1.5" fill="#21262d"/>
+<rect class="bar" style="animation-delay:790ms" x="42" y="334" width="51" height="3" rx="1.5" fill="url(#barfill)"/>
+</g>
+<line x1="20" x2="290" y1="348" y2="348" stroke="#21262d"/>
+<g class="fade" style="animation-delay:950ms">
+<text x="20" y="370" class="lbl">THIS WEEK</text>
+<text x="290" y="370" text-anchor="end" class="plays">4 plays</text>
+<text x="20" y="389"><tspan class="wk">Youngest Daughter</tspan><tspan class="wka" dx="6">Superheaven</tspan></text>
+</g>
+<g stroke="#8b949e" stroke-width="1.7" stroke-linecap="round" fill="none">
+<path opacity="0.5" d="M102.2 412.3h.01M108.8 411.5h.01M115.4 410.9h.01M122.0 410.4h.01M128.6 410.1h.01M135.2 410.0h.01M141.8 409.9h.01M148.4 409.9h.01M155.0 409.9h.01M161.6 409.9h.01M168.2 409.8h.01M174.8 409.6h.01M181.4 409.3h.01M188.0 408.9h.01M194.6 408.4h.01M201.2 407.9h.01M207.8 407.3h.01"/>
+<path opacity="0.4" d="M69.2 415.0h.01M75.8 413.7h.01M82.4 412.2h.01M89.0 410.6h.01M95.6 409.0h.01M102.2 407.5h.01M108.8 406.2h.01M115.4 405.0h.01M122.0 404.2h.01M128.6 403.6h.01M135.2 403.5h.01M141.8 403.7h.01M148.4 404.2h.01M155.0 405.0h.01M161.6 406.0h.01M168.2 407.2h.01M174.8 408.6h.01M181.4 409.9h.01M188.0 411.1h.01M194.6 412.3h.01M201.2 413.3h.01M207.8 414.0h.01M214.4 414.6h.01M221.0 414.9h.01M227.6 415.1h.01M234.2 415.1h.01M240.8 414.9h.01"/>
+<path opacity="0.3" d="M42.8 408.9h.01M49.4 409.0h.01M56.0 409.1h.01M62.6 409.2h.01M69.2 409.2h.01M75.8 409.1h.01M82.4 408.9h.01M89.0 408.7h.01M95.6 408.3h.01M102.2 408.0h.01M108.8 407.6h.01M115.4 407.2h.01M122.0 407.0h.01M128.6 406.9h.01M135.2 407.0h.01M141.8 407.3h.01M148.4 407.9h.01M155.0 408.8h.01M161.6 409.8h.01M168.2 411.1h.01M174.8 412.4h.01M181.4 413.9h.01M188.0 415.3h.01M194.6 416.7h.01M201.2 417.8h.01M207.8 418.8h.01M214.4 419.4h.01M221.0 419.7h.01M227.6 419.6h.01M234.2 419.2h.01M240.8 418.4h.01M247.4 417.3h.01M254.0 416.1h.01M260.6 414.6h.01M267.2 413.1h.01"/>
+<path opacity="0.2" d="M29.6 403.3h.01M36.2 403.4h.01M42.8 403.9h.01M49.4 404.6h.01M56.0 405.7h.01M62.6 406.9h.01M69.2 408.3h.01M75.8 409.8h.01M82.4 411.2h.01M89.0 412.5h.01M95.6 413.6h.01M102.2 414.6h.01M108.8 415.3h.01M115.4 415.7h.01M122.0 416.0h.01M128.6 416.0h.01M135.2 415.8h.01M141.8 415.5h.01M148.4 415.2h.01M155.0 414.8h.01M161.6 414.5h.01M168.2 414.2h.01M174.8 414.0h.01M181.4 413.9h.01M188.0 413.9h.01M194.6 414.0h.01M201.2 414.1h.01M207.8 414.2h.01M214.4 414.2h.01M221.0 414.2h.01M227.6 414.0h.01M234.2 413.7h.01M240.8 413.1h.01M247.4 412.4h.01M254.0 411.4h.01M260.6 410.4h.01M267.2 409.2h.01M273.8 408.0h.01M280.4 406.8h.01"/>
+<path opacity="0.1" d="M23.0 407.8h.01M29.6 407.9h.01M36.2 408.1h.01M42.8 408.5h.01M49.4 409.2h.01M56.0 410.1h.01M62.6 411.2h.01M69.2 412.4h.01M75.8 413.7h.01M82.4 415.1h.01M89.0 416.3h.01M95.6 417.5h.01M102.2 418.4h.01M108.8 419.1h.01M115.4 419.5h.01M122.0 419.5h.01M128.6 419.2h.01M135.2 418.5h.01M141.8 417.5h.01M148.4 416.3h.01M155.0 414.8h.01M161.6 413.3h.01M168.2 411.7h.01M174.8 410.1h.01M181.4 408.7h.01M188.0 407.5h.01M194.6 406.6h.01M201.2 405.9h.01M207.8 405.5h.01M214.4 405.4h.01M221.0 405.6h.01M227.6 406.0h.01M234.2 406.5h.01M240.8 407.2h.01M247.4 407.9h.01M254.0 408.6h.01M260.6 409.2h.01M267.2 409.7h.01M273.8 410.2h.01M280.4 410.5h.01M287.0 410.7h.01"/>
+</g>
+</svg>
