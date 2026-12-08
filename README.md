@@ -12,7 +12,7 @@
 
 ---
 
-### 🩸 About Me
+
 
 <img src="./assets/about.svg" width="100%">
 
