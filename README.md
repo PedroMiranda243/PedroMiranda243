@@ -1,4 +1,4 @@
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0d1117,45:5c0000,100:8a0303&height=250&section=header&text=pedro%20here&fontSize=62&fontColor=ffffff&animation=fadeIn&fontAlignY=36&desc=Cybersecurity%20%C3%97%20Dev%20%C3%97%20High%20gain%20guitars&descSize=17&descAlignY=57" width="100%"/>
+<img src="./assets/header-nebula.svg" width="100%" alt="pedro here. Cybersecurity × Dev × High gain guitars"/>
 
 <p align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=18&duration=3200&pause=1000&color=FF4D4D&center=true&vCenter=true&width=620&lines=Finding+silence+in+the+static.;Structuring+the+chaos+through+code+and+chords.;Reverse-engineering+binaries+%2F%2F+writing+elegant+software." alt="Finding silence in the static. Structuring the chaos through code and chords."/>
@@ -54,4 +54,4 @@
   <img src="https://streak-stats.demolab.com/?user=PedroMiranda243&hide_border=true&background=0d1117&ring=ff4d4d&fire=ff4d4d&currStreakNum=ff4d4d&sideNums=c9d1d9&currStreakLabel=ff4d4d&sideLabels=8b949e&dates=8b949e&stroke=30363d" width="51%"/>
 </p>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=8a0303&height=150&section=footer" width="100%"/>
+<img src="./assets/footer-mountains.svg" width="100%" alt="Mountains under a red nebula"/>
