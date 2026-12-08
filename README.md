@@ -20,9 +20,13 @@
 
 ### 🕷️ Tech Stack
 
-<p align="left">
+<p align="center">
   <a href="https://skillicons.dev">
-    <img src="https://skillicons.dev/icons?i=java,spring,python,js,html,css,mysql,linux,kali,windows,git,github,docker&theme=dark" alt="Tech Stack" />
+    <img src="https://skillicons.dev/icons?i=java,spring,python,js,html,css,mysql&theme=dark" alt="Languages and frameworks" />
+  </a>
+  <br/>
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=linux,kali,windows,git,github,docker&theme=dark" alt="Systems and tools" />
   </a>
 </p>
 
