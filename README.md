@@ -32,7 +32,7 @@
 
 <p align="left">
   <a href="https://open.spotify.com/user/u3shln4thyepv4uviyyobxyt6"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=u3shln4thyepv4uviyyobxyt6&bg_color=0d1117&text_color=c9d1d9&artist_color=ff4d4d&meta_color=8b949e&accent_color=ff4d4d&logo_color=ff4d4d&radius=5&width=520&count=6&album=1&duration=1&footer=wave" alt="Spotify Recently Played" /></a>
-  <a href="https://listenbrainz.org/user/PedroMiranda243/"><img src="./assets/listening-stats.svg" width="310" alt="Listening stats" /></a>
+  <a href="https://www.last.fm/user/Chupetas243"><img src="./assets/listening-stats.svg" width="310" alt="Listening stats" /></a>
 </p>
 
 > *Music fills the spaces where words fail.*
