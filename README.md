@@ -16,13 +16,7 @@
 
 ### 🩸 About Me
 
-I am **Pedro Miranda Marinho**, drifting through **Recife, PE**.  
-Lost somewhere between reverse-engineering a binary and writing an elegant piece of software. Technology, to me, is both a tool and an escape.
-
-- 🎓 **Graduation:** Ciência da Computação (UNINASSAU)
-- 💼 **Past Roles:** Diretor Educacional | Assistente Pesquisa | Colaborador IA | Estagiário Java | Monitor Acadêmico
-- 🎸 **Passions:** Multi-instrumentalist, Cybersecurity Enthusiast, and Gaming
-- 🗣️ **Languages:** Portuguese (Native), English (Advanced)
+<img src="./assets/about.svg" width="100%">
 
 ---
 
