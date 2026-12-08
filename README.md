@@ -14,7 +14,7 @@
 
 
 
-<img src="./assets/about.svg" width="100%">
+<img src="./assets/about-neofetch.svg" width="100%" alt="neofetch: Pedro Miranda Marinho">
 
 ---
 
