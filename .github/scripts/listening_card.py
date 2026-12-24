@@ -13,11 +13,18 @@ compact (520x248, a short card for under it).
 Statistics come from ListenBrainz when it has calculated them. Until it has (it does that
 once a day, and a large import can take longer), the card is counted here straight from the
 listen history instead, so it never goes stale. With no listens at all, nothing is written.
+
+With --history FILE the counted history is kept in FILE between runs, so a run only has to read
+the listens that came in since the last one (the workflow keeps that file in the Actions cache).
+
+When ListenBrainz does not answer properly, even after waiting and trying again, the card is
+left as it is and the run still ends well: a bad hour at ListenBrainz is not an error here.
 """
 import argparse
 import collections
 import datetime
 import html
+import http.client
 import json
 import math
 import os
@@ -48,34 +55,55 @@ WEEK_RANGES = [
 ]
 
 
+class ListenBrainzDown(Exception):
+    """ListenBrainz kept failing to answer properly, even after waiting and trying again."""
+
+
+WAITS = (5, 10, 20, 30, 45, 60, 60)
+
+
 def request(path, **params):
     """GET a ListenBrainz endpoint. Returns (payload or None for 204 No Content, headers).
-    Waits and retries when rate limited (429) or when the server hiccups (5xx)."""
+
+    Waits and tries again when rate limited (429), when the server hiccups (5xx), when the
+    connection drops, and when the answer is empty or not JSON (an error page, a cut-off body).
+    Raises ListenBrainzDown when it still has no proper answer after the last try."""
     url = API + path
     if params:
         url += "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={"User-Agent": "github-profile-listening-card/1.1"})
-    for attempt in range(6):
+    req = urllib.request.Request(url, headers={
+        "User-Agent": "github-profile-listening-card/1.2",
+        "Accept": "application/json",
+    })
+    problem = "no answer"
+    for attempt, wait in enumerate(WAITS, 1):
         try:
             with urllib.request.urlopen(req, timeout=60) as resp:
                 headers = resp.headers
                 if resp.status == 204:
                     return None, headers
                 body = resp.read()
-            break
+                kind = resp.headers.get("Content-Type", "?")
+            if not body.strip():
+                raise ValueError("empty answer (HTTP {}, {})".format(resp.status, kind))
+            try:
+                return json.loads(body).get("payload"), headers
+            except ValueError:
+                start = body[:80].decode("utf-8", "replace").split()
+                raise ValueError("answer is not JSON (HTTP {}, {}): {}".format(
+                    resp.status, kind, " ".join(start)[:80]))
         except urllib.error.HTTPError as err:
-            if err.code == 429 or err.code >= 500:
-                wait = int(err.headers.get("X-RateLimit-Reset-In") or 0) + 1 if err.code == 429 else 5 * (attempt + 1)
-                time.sleep(min(wait, 60))
-                continue
-            sys.exit("ListenBrainz returned HTTP " + str(err.code) + " for " + path)
-        except urllib.error.URLError:
-            time.sleep(5 * (attempt + 1))
-    else:
-        sys.exit("ListenBrainz did not answer for " + path)
-    if not body:
-        return None, headers
-    return json.loads(body).get("payload"), headers
+            if err.code == 429:
+                wait = min(int(err.headers.get("X-RateLimit-Reset-In") or 0) + 1, 60)
+            elif err.code < 500:
+                sys.exit("ListenBrainz returned HTTP " + str(err.code) + " for " + path)
+            problem = "HTTP " + str(err.code)
+        except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as err:
+            problem = str(err) or type(err).__name__
+        print("ListenBrainz, try {}/{} for {}: {}; waiting {}s".format(
+            attempt, len(WAITS), path, problem, wait), flush=True)
+        time.sleep(wait)
+    raise ListenBrainzDown(problem + " for " + path)
 
 
 def get(path, **params):
@@ -111,54 +139,137 @@ def listens(user):
             time.sleep(int(headers.get("X-RateLimit-Reset-In") or 1) + 1)
 
 
-def from_history(user, plays, now=None):
-    """The same numbers as the card shows, counted from the raw listen history."""
+OVERLAP = 3600  # read back one hour past the newest counted listen, in case some came in late
+
+
+def listen_key(item):
+    meta = item.get("track_metadata") or {}
+    return "{}|{}".format(item.get("listened_at"), item.get("recording_msid") or
+                          (meta.get("track_name") or "") + NL + (meta.get("artist_name") or ""))
+
+
+def load_history(path, user):
+    """The history counted on an earlier run, or None to count it all again."""
+    if not path or not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as fh:
+            state = json.load(fh)
+        if state.get("version") != 1 or state.get("user") != user or not state.get("newest"):
+            return None
+        return {
+            "newest": int(state["newest"]),
+            "oldest": state.get("oldest"),
+            "seen": int(state.get("seen") or 0),
+            "artists": collections.Counter(state.get("artists") or {}),
+            "releases": set(state.get("releases") or []),
+            "tracks": set(state.get("tracks") or []),
+            "recent": [tuple(r) for r in state.get("recent") or []],
+        }
+    except (OSError, ValueError, TypeError, KeyError):
+        print("The saved history could not be read; counting it all again.")
+        return None
+
+
+def save_history(path, user, state):
+    folder = os.path.dirname(path)
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+    data = {
+        "version": 1,
+        "user": user,
+        "newest": state["newest"],
+        "oldest": state["oldest"],
+        "seen": state["seen"],
+        "artists": dict(state["artists"]),
+        "releases": sorted(state["releases"]),
+        "tracks": sorted(state["tracks"]),
+        "recent": state["recent"],
+    }
+    with open(path + ".tmp", "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    os.replace(path + ".tmp", path)
+
+
+def from_history(user, plays, now=None, history=None):
+    """The same numbers as the card shows, counted from the raw listen history.
+
+    With a history file from an earlier run, only the listens newer than it are read."""
     now = now or datetime.datetime.now(datetime.timezone.utc)
     monday = (now - datetime.timedelta(days=now.weekday())).replace(hour=0, minute=0, second=0, microsecond=0)
     this_week = monday.timestamp()
     last_week = (monday - datetime.timedelta(days=7)).timestamp()
-    artists = collections.Counter()
-    releases, tracks = set(), set()
-    weeks = {"THIS WEEK": collections.Counter(), "LAST WEEK": collections.Counter()}
-    oldest = None
-    seen = 0
+
+    state = load_history(history, user)
+    full = state is None
+    if full:
+        state = {"newest": 0, "oldest": None, "seen": 0, "artists": collections.Counter(),
+                 "releases": set(), "tracks": set(), "recent": []}
+    known = {r[1] for r in state["recent"]}
+    stop = state["newest"] - OVERLAP if not full else None
+
+    added = 0
     for item in listens(user):
-        seen += 1
+        ts = item["listened_at"]
+        if stop is not None and ts < stop:
+            break
+        key = listen_key(item)
+        if key in known:
+            continue
+        known.add(key)
+        added += 1
         meta = item.get("track_metadata") or {}
         artist = meta.get("artist_name") or ""
         track = meta.get("track_name") or ""
         release = meta.get("release_name") or ""
         if artist:
-            artists[artist] += 1
+            state["artists"][artist] += 1
         if release:
-            releases.add((release.lower(), artist.lower()))
+            state["releases"].add(release.lower() + NL + artist.lower())
         if track:
-            tracks.add((track.lower(), artist.lower()))
-        ts = item["listened_at"]
-        oldest = ts if oldest is None else min(oldest, ts)
-        if ts >= this_week:
-            weeks["THIS WEEK"][(track, artist)] += 1
-        elif ts >= last_week:
-            weeks["LAST WEEK"][(track, artist)] += 1
-    print("Counted", seen, "listens from the history.")
+            state["tracks"].add(track.lower() + NL + artist.lower())
+        state["oldest"] = ts if state["oldest"] is None else min(state["oldest"], ts)
+        state["newest"] = max(state["newest"], ts)
+        state["seen"] += 1
+        if ts >= last_week - OVERLAP:
+            state["recent"].append((ts, key, track, artist))
+
+    if full:
+        print("Counted", added, "listens from the history.")
+    else:
+        print("Counted", added, "new listens;", state["seen"], "in all.")
+
+    state["recent"] = [r for r in state["recent"] if r[0] >= last_week - OVERLAP]
+    # Most played track of the week; on a tie, the one played last.
+    weeks = {"THIS WEEK": {}, "LAST WEEK": {}}
+    for ts, _key, track, artist in state["recent"]:
+        label = "THIS WEEK" if ts >= this_week else "LAST WEEK" if ts >= last_week else None
+        if label:
+            n, last = weeks[label].get((track, artist), (0, 0))
+            weeks[label][(track, artist)] = (n + 1, max(last, ts))
     week_track = None
     for label in ("THIS WEEK", "LAST WEEK"):
         if weeks[label]:
-            (track, artist), n = weeks[label].most_common(1)[0]
+            (track, artist), (n, _last) = max(weeks[label].items(), key=lambda kv: (kv[1], kv[0]))
             week_track = {"label": label, "name": track, "artist": artist, "plays": n}
             break
+
+    if history and state["seen"]:
+        save_history(history, user, state)
+
     return {
-        "since": oldest,
+        "since": state["oldest"],
         "plays": int(plays),
-        "artists": len(artists),
-        "albums": len(releases),
-        "tracks": len(tracks),
-        "top_artists": [{"name": a, "plays": n} for a, n in artists.most_common(5)],
+        "artists": len(state["artists"]),
+        "albums": len(state["releases"]),
+        "tracks": len(state["tracks"]),
+        "top_artists": [{"name": a, "plays": n} for a, n in
+                        sorted(state["artists"].items(), key=lambda kv: (-kv[1], kv[0].casefold(), kv[0]))[:5]],
         "week_track": week_track,
     }
 
 
-def fetch(user):
+def fetch(user, history=None):
     base = "user/" + urllib.parse.quote(user) + "/"
     stats = "stats/" + base
 
@@ -169,7 +280,7 @@ def fetch(user):
     artists = get(stats + "artists", range="all_time", count=5)
     if not artists:
         print("ListenBrainz has not calculated the statistics yet; counting them from the history.")
-        return from_history(user, count)
+        return from_history(user, count, history=history)
     releases = get(stats + "releases", range="all_time", count=1)
     recordings = get(stats + "recordings", range="all_time", count=1)
 
@@ -483,6 +594,7 @@ def main():
     parser.add_argument("--user", default="PedroMiranda243")
     parser.add_argument("--out", default="assets/listening-stats.svg")
     parser.add_argument("--sample", help="render from a JSON file instead of calling the API")
+    parser.add_argument("--history", help="file that keeps the counted listen history between runs")
     parser.add_argument("--layout", choices=sorted(LAYOUTS), default="full",
                         help="full: 520x384 card; side: 310x431, to sit beside the Spotify card; "
                              "compact: 520x248, short card for under it")
@@ -492,7 +604,12 @@ def main():
         with open(args.sample, encoding="utf-8") as fh:
             data = json.load(fh)
     else:
-        data = fetch(args.user)
+        try:
+            data = fetch(args.user, history=args.history)
+        except ListenBrainzDown as err:
+            print("::warning title=Listening stats card::ListenBrainz did not answer properly ({}). "
+                  "The card was left as it is; the next run tries again.".format(err))
+            return
         if data is None:
             print("No listens on ListenBrainz yet; leaving the card as it is.")
             return
