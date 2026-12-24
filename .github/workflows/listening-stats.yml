@@ -8,26 +8,59 @@ on:
 permissions:
   contents: write
 
+# One run at a time: a run that starts while another is still going waits for it.
+concurrency:
+  group: listening-stats
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+
+      # The counted listen history is kept in the Actions cache, so a run only reads the
+      # listens that came in since the last one. A new cache starts every week, which counts
+      # the whole history again once a week and picks up any listens edited or removed since.
+      - name: Pick this week's cache
+        id: week
+        run: echo "week=$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the counted history
+        uses: actions/cache/restore@v5
+        with:
+          path: .cache/listening-history.json
+          key: listening-history-${{ steps.week.outputs.week }}-${{ github.run_id }}
+          restore-keys: listening-history-${{ steps.week.outputs.week }}-
 
       - name: Build the card
-        run: python3 .github/scripts/listening_card.py --user PedroMiranda243 --layout side --out assets/listening-stats.svg
+        run: >-
+          python3 .github/scripts/listening_card.py --user PedroMiranda243 --layout side
+          --out assets/listening-stats.svg --history .cache/listening-history.json
+
+      - name: Save the counted history
+        if: hashFiles('.cache/listening-history.json') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: .cache/listening-history.json
+          key: listening-history-${{ steps.week.outputs.week }}-${{ github.run_id }}
 
       - name: Commit if it changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f assets/listening-stats.svg ]; then
-            git add assets/listening-stats.svg
-          fi
+          git add assets/listening-stats.svg
           if git diff --cached --quiet; then
             echo "No changes"
-          else
-            git commit -m "chore: update listening stats card"
-            git push
+            exit 0
           fi
+          git commit -m "chore: update listening stats card"
+          # If main moved while the card was being built (a commit of yours, say), catch up first.
+          for attempt in 1 2 3; do
+            if git pull --rebase --quiet && git push; then
+              exit 0
+            fi
+            sleep 10
+          done
+          exit 1
