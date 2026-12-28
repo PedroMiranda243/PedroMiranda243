@@ -81,7 +81,7 @@ text{font-family:'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif}
 </g>
 <line x1="20" x2="290" y1="348" y2="348" stroke="#21262d"/>
 <g class="fade" style="animation-delay:950ms">
-<text x="20" y="370" class="lbl">THIS WEEK</text>
+<text x="20" y="370" class="lbl">LAST WEEK</text>
 <text x="290" y="370" text-anchor="end" class="plays">15 plays</text>
 <text x="20" y="389"><tspan class="wk">I&#x27;m Afraid of Life</tspan><tspan class="wka" dx="6">Pist.On</tspan></text>
 </g>
